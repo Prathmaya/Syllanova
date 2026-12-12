@@ -11,7 +11,18 @@
         <p> Your personal syllabus tracker</p>
         <hr>
         <h2>My subjects</h2>
-        <p>No subject added yet</p>
-        <button>Add Subject</button>
+
+        <form method="POST">
+            <input type="text" name="subject" placeholder="Enter subject name" required>
+            <button type="submit">Add Subject</button>
+
+            <ul>
+                {% for subject in subjects %}
+                    <li>{{ subject[1] }}</li>
+                {% else %}
+                    <li>No subjects added yet</li>
+                {% endfor %}
+            </ul>
+        </form>
     </body>
 </html>

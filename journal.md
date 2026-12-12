@@ -12,12 +12,19 @@ I decided to use HTML, Python and CSS with Python and Flask for backend, HTML fo
 - created the python environment and installed Flask
 - setup the inital structure and app.py
 - made the basic skeleton of the project
+- created the database for subjects
+- connected everything together
 
 ### What i learnt:
 
 - What flask is and how it connects python and webpages
 - how flask operates
 - usage of virtual environments
+- jinja templates
+
+### Challenges faced:
+
+a few database related issues occured due to incorrect connections between the backend and frontends
 
 ### Progress:
 
