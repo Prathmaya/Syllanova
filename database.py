@@ -13,8 +13,28 @@ def create_database():
             name TEXT NOT NULL
         )
     """)
+
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS chapters(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            subject_id INTEGER NOT NULL,
+            FOREIGN KEY (subject_id) REFERENCES subjects(id)
+        )
+    """)
+
+    columns=connection.execute(
+        "PRAGMA table_info(chapters)"
+    ).fetchall()
+    column_names=[column[1] for column in columns]
+    if "name" not in column_names:
+        connection.execute(
+            "ALTER TABLE chapters ADD COLUMN name TEXT NOT NULL DEFAULT ''"
+        )
+
     connection.commit()
     connection.close()
+
 
 def add_subject(name):
     connection=sqlite3.connect(DATABASE_PATH)
@@ -31,6 +51,25 @@ def get_subjects():
     subjects=connection.execute(
         "SELECT* FROM subjects"
     ).fetchall()
-
     connection.close()
     return subjects
+
+def add_chapter(name,subject_id):
+    connection=sqlite3.connect(DATABASE_PATH)
+
+    connection.execute(
+        "INSERT INTO chapters(name,subject_id) VALUES(?,?)",
+        (name,subject_id)
+    )
+    connection.commit()
+    connection.close()
+
+def get_chapters():
+    connection=sqlite3.connect(DATABASE_PATH)
+    chapters=connection.execute("""
+        SELECT chapters.id, chapters.name, chapters.subject_id, subjects.name
+        FROM chapters
+        JOIN subjects ON chapters.subject_id=subjects.id
+    """).fetchall()
+    connection.close()
+    return chapters

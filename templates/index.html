@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Syllanova</title>
-        <link rel="stylesheet" href="{{url_for("static",filename="style.css")}}">
+        <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
     </head>
     <body>
         <h1>Syllanova</h1>
@@ -15,14 +15,28 @@
         <form method="POST">
             <input type="text" name="subject" placeholder="Enter subject name" required>
             <button type="submit">Add Subject</button>
-
-            <ul>
+        </form>
+        <hr>
+        <h2>My chapters</h2>
+        <form action="/add_chapter" method="POST">
+            <input type="text" name="chapter" placeholder="Enter chapter name" required>
+            <select name="subject_id" required>
                 {% for subject in subjects %}
-                    <li>{{ subject[1] }}</li>
-                {% else %}
-                    <li>No subjects added yet</li>
+                    <option value="{{ subject[0] }}">{{ subject[1] }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Add chapter</button>
+        </form>
+        <hr>
+        {% for subject in subjects %}
+            <h3>{{ subject[1] }}</h3>
+            <ul>
+                {% for chapter in chapters %}
+                    {% if chapter[2]==subject[0] %}
+                        <li>{{ chapter[1] }}</li>
+                    {% endif %}
                 {% endfor %}
             </ul>
-        </form>
+        {% endfor %}
     </body>
 </html>
