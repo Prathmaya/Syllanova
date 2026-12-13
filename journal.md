@@ -29,3 +29,27 @@ a few database related issues occured due to incorrect connections between the b
 ### Progress:
 
 Basic skeleton is done, actual functionality is next
+
+### Day-2:
+
+### What i did:
+- Integrated SQLite to store subjects and chapters
+- Linked chapters table to subjects table
+- added a chapter addition page with a dropdown menu to choose subject
+- used Jinja2 loops to show chapters with their corresponding subjects
+
+### What i learnt:
+
+- How SQLite stores data
+- how SQLite retrieves info from multiple tables
+- how flask processes form submitions
+- basics of data migration and schema inspection
+
+### Challenges faced:
+- Multiple failed attempts at joining the subjects with chapters
+- Jinja2 template errors
+- several syntax errors due to typos
+
+### Progress:
+
+You can now add subjects and chapters and see them under the corresponding subject
