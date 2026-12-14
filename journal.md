@@ -68,7 +68,7 @@ You can now add subjects and chapters and see them under the corresponding subje
 - how fetch() and javascript work in HTML to save status without reloading the page
 
 ### Challenges faced:
-Nothing major but, for now deleting a subject only removes it and the chapters from the screen, its still present in the database.
+Nothing major but, deleting a subject only removed the subject but the chapters remained in the database but it was an easy fix
 
 ### Progress:
 
