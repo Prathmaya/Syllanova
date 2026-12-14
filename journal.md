@@ -10,7 +10,7 @@ I decided to use HTML, Python and CSS with Python and Flask for backend, HTML fo
 
 - Started the project
 - created the python environment and installed Flask
-- setup the inital structure and app.py
+- setup the initial structure and app.py
 - made the basic skeleton of the project
 - created the database for subjects
 - connected everything together
@@ -24,7 +24,7 @@ I decided to use HTML, Python and CSS with Python and Flask for backend, HTML fo
 
 ### Challenges faced:
 
-a few database related issues occured due to incorrect connections between the backend and frontends
+a few database related issues occurred due to incorrect connections between the backend and frontends
 
 ### Progress:
 
@@ -42,14 +42,34 @@ Basic skeleton is done, actual functionality is next
 
 - How SQLite stores data
 - how SQLite retrieves info from multiple tables
-- how flask processes form submitions
+- how flask processes form submissions
 - basics of data migration and schema inspection
 
 ### Challenges faced:
 - Multiple failed attempts at joining the subjects with chapters
 - Jinja2 template errors
 - several syntax errors due to typos
+- Errors like "Got a 'no such column: name'" which i fixed by using PRAGMA and ALTER TABLE fixes
 
 ### Progress:
 
 You can now add subjects and chapters and see them under the corresponding subject
+
+### Day-3:
+
+### What i did:
+- Added progress drop down menu where you can choose between Completed, In Progress, Not Started or Procrastinating
+- You can now edit the subject and chapter names
+- You can now delete the subjects and chapters
+
+### What i learnt:
+- How to tweak names and ids in a database
+- learnt how to use things like "UPDATE .. WHERE id=?"
+- how fetch() and javascript work in HTML to save status without reloading the page
+
+### Challenges faced:
+Nothing major but, for now deleting a subject only removes it and the chapters from the screen, its still present in the database.
+
+### Progress:
+
+You can now choose your progress through a chapter and edit and delete chapters and subjects.
