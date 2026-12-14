@@ -107,6 +107,10 @@ def edit_subject(subject_id,new_name):
 def delete_subject(subject_id):
     connection=sqlite3.connect(DATABASE_PATH)
     connection.execute(
+        "DELETE FROM chapters WHERE subject_id=?",
+        (subject_id,)
+    )
+    connection.execute(
         "DELETE FROM subjects WHERE id=?",
         (subject_id,)
     )
