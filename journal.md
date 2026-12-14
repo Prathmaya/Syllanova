@@ -53,3 +53,20 @@ Basic skeleton is done, actual functionality is next
 ### Progress:
 
 You can now add subjects and chapters and see them under the corresponding subject
+
+### Day-3:
+
+### What i did:
+- Added progress drop down menu where you can choose between Completed, In Progress, Not Started or Procrastinating
+- You can now edit the subject and chapter names
+- You can now delete the subjects and chapters
+
+### What i learnt:
+- How to tweak names and ids' in a database
+
+### Challenges faced:
+Surprisingly, none.
+
+### Progress:
+
+You can now choose your progress through a chapter and edit and delete chapters and subjects.
