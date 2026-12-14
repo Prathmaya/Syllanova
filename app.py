@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect
-from database import create_database,add_subject,get_subjects,add_chapter, get_chapters
+from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status
 
 app=Flask(__name__)
 create_database()
@@ -29,3 +29,10 @@ def chapter():
 
 if __name__=="__main__":
     app.run(debug=True)
+
+@app.route("/update_status", methods["POST"])
+def status():
+    chapter_id=request.json["chapter_id"]
+    new_status=request.json["status"]
+    update_status(chapter_id, new_status)
+    return{"success":True}

@@ -27,6 +27,10 @@ def create_database():
         "PRAGMA table_info(chapters)"
     ).fetchall()
     column_names=[column[1] for column in columns]
+    if "status" not in column_names:
+        connection.execute(
+            "ALTER TABLE chapters ADD COLUMN status TEXT NOT NULL DEFAULT 'Not Started'"
+        )
     if "name" not in column_names:
         connection.execute(
             "ALTER TABLE chapters ADD COLUMN name TEXT NOT NULL DEFAULT ''"
@@ -64,10 +68,19 @@ def add_chapter(name,subject_id):
     connection.commit()
     connection.close()
 
+def update_status(chapter_id, status):
+    connection=sqlite3.connect(DATABASE_PATH)
+    connection.execute(
+        "UPDATE chapters SET status=? WHERE id=?",
+        (status,chapter_id)
+    )
+    connection.commit()
+    connection.close()
+
 def get_chapters():
     connection=sqlite3.connect(DATABASE_PATH)
     chapters=connection.execute("""
-        SELECT chapters.id, chapters.name, chapters.subject_id, subjects.name
+        SELECT chapters.id, chapters.name, chapters.subject_id, subjects.name, chapters.status
         FROM chapters
         JOIN subjects ON chapters.subject_id=subjects.id
     """).fetchall()

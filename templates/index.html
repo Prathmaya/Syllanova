@@ -33,10 +33,36 @@
             <ul>
                 {% for chapter in chapters %}
                     {% if chapter[2]==subject[0] %}
-                        <li>{{ chapter[1] }}</li>
+                        <li>
+                            {{ chapter[1] }}
+                            <select class="status-select" data-chapter-id="{{ chapter[0] }}">
+                                <option value="Not Started" {% if chapter[4]=="Not Started" %}selected{% endif %}>Not Started</option>
+                                <option value="In Progress" {% if chapter[4]=="In Progress" %}selected{% endif %}>In Progress</option>
+                                <option value="Completed" {% if chapter[4]=="Completed" %}selected{% endif %}>Completed</option>
+                                <option value="Procrastinating" {% if chapter[4]=="Procrastinating" %}selected{% endif %}>Procrastinating</option>
+                            </select>
+                        </li>
                     {% endif %}
                 {% endfor %}
             </ul>
         {% endfor %}
+        <script>
+            document.querySelectorAll(".status-select").forEach(select=>{
+                select.addEventListener("change",function(){
+                    const chapterId=this.dataset.chapterId;
+                    const newStatus=this.value;
+                    fetch("/update_status",{
+                        method:"POST",
+                        headers:{
+                            "Content-Type":"application/json"
+                        },
+                        body:JSON.stringify({
+                            chapter_id:chapterId,
+                            status:newStatus
+                        })
+                    });
+                });
+            });
+        </script>
     </body>
 </html>
