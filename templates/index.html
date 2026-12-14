@@ -30,6 +30,11 @@
         <hr>
         {% for subject in subjects %}
             <h3>{{ subject[1] }}</h3>
+            <form action="/edit_subject" method="POST">
+                <input type="hidden" name="subject_id" value="{{ subject[0] }}">
+                <input type="text" name="new_name" value="{{ subject[1] }}" required>
+                <button type="submit">Edit subject</button>
+            </form>
             <ul>
                 {% for chapter in chapters %}
                     {% if chapter[2]==subject[0] %}
@@ -41,6 +46,11 @@
                                 <option value="Completed" {% if chapter[4]=="Completed" %}selected{% endif %}>Completed</option>
                                 <option value="Procrastinating" {% if chapter[4]=="Procrastinating" %}selected{% endif %}>Procrastinating</option>
                             </select>
+                            <form action="/edit_chapter" method="POST">
+                                <input type="hidden" name="chapter_id" value="{{ chapter[0] }}">
+                                <input type="text" name="new_name" value="{{ chapter[1] }}" required>
+                                <button type="submit">Edit</button>
+                            </form>
                         </li>
                     {% endif %}
                 {% endfor %}

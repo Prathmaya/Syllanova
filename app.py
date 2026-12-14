@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect
-from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status
+from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject
 
 app=Flask(__name__)
 create_database()
@@ -27,12 +27,29 @@ def chapter():
 
     return redirect("/")
 
-if __name__=="__main__":
-    app.run(debug=True)
-
-@app.route("/update_status", methods["POST"])
+@app.route("/update_status", methods=["POST"])
 def status():
     chapter_id=request.json["chapter_id"]
     new_status=request.json["status"]
     update_status(chapter_id, new_status)
     return{"success":True}
+
+@app.route("/edit_chapter",methods=["POST"])
+def edit():
+    chapter_id=request.form["chapter_id"]
+    new_name=request.form["new_name"]
+    if new_name.strip():
+        edit_chapter(chapter_id,new_name.strip())
+    return redirect("/")
+
+@app.route("/edit_subject",methods=["POST"])
+def edit_subject_route():
+    subject_id=request.form["subject_id"]
+    new_name=request.form["new_name"]
+    if new_name.strip():
+        edit_subject(subject_id,new_name.strip())
+    return redirect("/")
+
+if __name__=="__main__":
+    app.run(debug=True)
+

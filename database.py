@@ -77,6 +77,24 @@ def update_status(chapter_id, status):
     connection.commit()
     connection.close()
 
+def edit_chapter(chapter_id,new_name):
+    connection=sqlite3.connect(DATABASE_PATH)
+    connection.execute(
+        "UPDATE chapters SET name=? WHERE id=?",
+        (new_name,chapter_id)
+    )
+    connection.commit()
+    connection.close()
+
+def edit_subject(subject_id,new_name):
+    connection=sqlite3.connect(DATABASE_PATH)
+    connection.execute(
+        "UPDATE subjects SET name=? WHERE id=?",
+        (new_name,subject_id) 
+    )
+    connection.commit()
+    connection.close()
+
 def get_chapters():
     connection=sqlite3.connect(DATABASE_PATH)
     chapters=connection.execute("""
