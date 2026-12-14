@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect
-from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject, delete_chapter,delete_subject
+from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject, delete_chapter,delete_subject,get_progress, get_overall_progress
 
 app=Flask(__name__)
 create_database()
@@ -14,8 +14,10 @@ def home():
         return redirect("/")
     subjects=get_subjects()
     chapters=get_chapters()
+    progress=get_progress()
+    overall_progress=get_overall_progress()
 
-    return render_template("index.html",subjects=subjects,chapters=chapters)
+    return render_template("index.html",subjects=subjects,chapters=chapters,progress=progress,overall_progress=overall_progress)
 
 @app.route("/add_chapter",methods=["POST"])
 def chapter():
@@ -30,9 +32,22 @@ def chapter():
 @app.route("/update_status", methods=["POST"])
 def status():
     chapter_id=request.json["chapter_id"]
+    subject_id=int(request.json["subject_id"])
     new_status=request.json["status"]
     update_status(chapter_id, new_status)
-    return{"success":True}
+    subject=next(
+        (item for item in get_progress() if item[0]==subject_id),
+        None
+    )
+    total=subject[2]
+    completed=subject[3]or 0
+    percentage=round(completed/total*100)if total>0 else 0
+    return{"success":True,
+           "subject_id":subject_id,
+           "subject_percentage":percentage,
+           "subject_completed":completed,
+           "subject_total":total,
+           "overall":get_overall_progress()}
 
 @app.route("/edit_chapter",methods=["POST"])
 def edit():

@@ -10,8 +10,16 @@
         <h1>Syllanova</h1>
         <p> Your personal syllabus tracker</p>
         <hr>
+        <h2>Overall Progress</h2>
+        <p id="overall-text">
+            {{ overall_progress.percentage }}% completed
+            ({{ overall_progress.completed }}/{{ overall_progress.total }} chapters)
+        </p>
+        <progress id="overall-bar"
+            value="{{ overall_progress.percentage }}"
+            max="100"></progress>
+        <hr>
         <h2>My subjects</h2>
-
         <form method="POST">
             <input type="text" name="subject" placeholder="Enter subject name" required>
             <button type="submit">Add Subject</button>
@@ -30,6 +38,21 @@
         <hr>
         {% for subject in subjects %}
             <h3>{{ subject[1] }}</h3>
+            {% for item in progress %}
+                {% if item[0]==subject[0] %}
+                    {% set total=item[2] %}
+                    {% set completed=item[3] or 0 %}
+                    {% set percentage=(completed/total*100)|round|int if total>0 else 0 %}
+                    <p id="subject-text-{{ subject[0] }}">
+                        {{ percentage }}% completed ({{ completed }}/{{ total }} chapters)
+                    </p>
+                    <progress
+                        id="subject-bar-{{ subject[0] }}"
+                        value="{{ percentage }}"
+                        max="100">
+                    </progress>
+                {% endif %}
+            {% endfor %}
             <form action="/edit_subject" method="POST">
                 <input type="hidden" name="subject_id" value="{{ subject[0] }}">
                 <input type="text" name="new_name" value="{{ subject[1] }}" required>
@@ -44,7 +67,9 @@
                     {% if chapter[2]==subject[0] %}
                         <li>
                             {{ chapter[1] }}
-                            <select class="status-select" data-chapter-id="{{ chapter[0] }}">
+                            <select class="status-select"
+                                    data-chapter-id="{{ chapter[0] }}"
+                                    data-subject-id="{{ subject[0] }}">
                                 <option value="Not Started" {% if chapter[4]=="Not Started" %}selected{% endif %}>Not Started</option>
                                 <option value="In Progress" {% if chapter[4]=="In Progress" %}selected{% endif %}>In Progress</option>
                                 <option value="Completed" {% if chapter[4]=="Completed" %}selected{% endif %}>Completed</option>
@@ -66,19 +91,30 @@
         {% endfor %}
         <script>
             document.querySelectorAll(".status-select").forEach(select=>{
-                select.addEventListener("change",function(){
+                select.addEventListener("change",async function(){
                     const chapterId=this.dataset.chapterId;
                     const newStatus=this.value;
-                    fetch("/update_status",{
+                    const subjectId=this.dataset.subjectId;
+                    const response=await fetch("/update_status",{
                         method:"POST",
                         headers:{
                             "Content-Type":"application/json"
                         },
                         body:JSON.stringify({
                             chapter_id:chapterId,
+                            subject_id:subjectId,
                             status:newStatus
                         })
                     });
+                    const data=await response.json();
+                    document.getElementById(`subject-text-${data.subject_id}`).textContent=
+                        `${data.subject_percentage}% completed (${data.subject_completed}/${data.subject_total} chapters)`;
+                    document.getElementById(`subject-bar-${data.subject_id}`).value=
+                        data.subject_percentage;
+                    document.getElementById("overall-text").textContent=
+                        `${data.overall.percentage}% completed(${data.overall.completed}/${data.overall.total} chapters)`;
+                    document.getElementById("overall-bar").value=
+                        data.overall.percentage
                 });
             });
         </script>

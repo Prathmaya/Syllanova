@@ -126,3 +126,36 @@ def get_chapters():
     """).fetchall()
     connection.close()
     return chapters
+
+def get_progress():
+    connection=sqlite3.connect(DATABASE_PATH)
+    progress=connection.execute("""
+        SELECT
+            subjects.id,
+            subjects.name,
+            COUNT(chapters.id),
+            SUM(CASE WHEN chapters.status='Completed' THEN 1 ELSE 0 END)
+        FROM subjects
+        LEFT JOIN chapters ON subjects.id=chapters.subject_id
+        GROUP BY subjects.id
+    """).fetchall()
+    connection.close()
+    return progress
+
+def get_overall_progress():
+    connection=sqlite3.connect(DATABASE_PATH)
+    result=connection.execute("""
+        SELECT
+            COUNT(*),
+            SUM(CASE WHEN status='Completed' THEN 1 ELSE 0 END)
+        FROM chapters
+    """).fetchone()
+    connection.close()
+    total=result[0]
+    completed=result[1]or 0
+    percentage=round(completed/total*100) if total>0 else 0
+    return{
+        "total":total,
+        "completed":completed,
+        "percentage":percentage
+    }
