@@ -86,11 +86,29 @@ def edit_chapter(chapter_id,new_name):
     connection.commit()
     connection.close()
 
+def delete_chapter(chapter_id):
+    connection=sqlite3.connect(DATABASE_PATH)
+    connection.execute(
+        "DELETE FROM chapters WHERE id=?",
+        (chapter_id,)
+    )
+    connection.commit()
+    connection.close()
+
 def edit_subject(subject_id,new_name):
     connection=sqlite3.connect(DATABASE_PATH)
     connection.execute(
         "UPDATE subjects SET name=? WHERE id=?",
         (new_name,subject_id) 
+    )
+    connection.commit()
+    connection.close()
+
+def delete_subject(subject_id):
+    connection=sqlite3.connect(DATABASE_PATH)
+    connection.execute(
+        "DELETE FROM subjects WHERE id=?",
+        (subject_id,)
     )
     connection.commit()
     connection.close()

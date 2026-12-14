@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect
-from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject
+from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject, delete_chapter,delete_subject
 
 app=Flask(__name__)
 create_database()
@@ -43,11 +43,23 @@ def edit():
     return redirect("/")
 
 @app.route("/edit_subject",methods=["POST"])
-def edit_subject_route():
+def edit_subject_r():
     subject_id=request.form["subject_id"]
     new_name=request.form["new_name"]
     if new_name.strip():
         edit_subject(subject_id,new_name.strip())
+    return redirect("/")
+
+@app.route("/delete_chapter",methods=["POST"])
+def delete_chapter_r():
+    chapter_id=request.form["chapter_id"]
+    delete_chapter(chapter_id)
+    return redirect("/")
+
+@app.route("/delete_subject",methods=["POST"])
+def delete_subject_r():
+    subject_id=request.form["subject_id"]
+    delete_subject(subject_id)
     return redirect("/")
 
 if __name__=="__main__":

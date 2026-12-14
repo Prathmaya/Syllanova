@@ -35,6 +35,10 @@
                 <input type="text" name="new_name" value="{{ subject[1] }}" required>
                 <button type="submit">Edit subject</button>
             </form>
+            <form action="/delete_subject" method="POST">
+                <input type="hidden" name="subject_id" value="{{ subject[0] }}">
+                <button type="submit" onclick="return confirm('Are you sure you want to delete this subject?')">Delete</button>
+            </form>
             <ul>
                 {% for chapter in chapters %}
                     {% if chapter[2]==subject[0] %}
@@ -50,6 +54,10 @@
                                 <input type="hidden" name="chapter_id" value="{{ chapter[0] }}">
                                 <input type="text" name="new_name" value="{{ chapter[1] }}" required>
                                 <button type="submit">Edit</button>
+                            </form>
+                            <form action="/delete_chapter" method="POST">
+                                <input type="hidden" name="chapter_id" value="{{ chapter[0] }}">
+                                <button type="submit" onclick="return confirm('Are you sure you want to delete this chapter?')">Delete</button>
                             </form>
                         </li>
                     {% endif %}
