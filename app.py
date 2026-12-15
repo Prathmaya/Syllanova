@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect,jsonify
-from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject, delete_chapter,delete_subject,get_progress, get_overall_progress,update_exam_date,get_exam_dates
+from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject, delete_chapter,delete_subject,get_progress, get_overall_progress,update_exam_date,update_confidence
+from datetime import date,datetime
 
 app=Flask(__name__)
 create_database()
@@ -16,8 +17,22 @@ def home():
     chapters=get_chapters()
     progress=get_progress()
     overall_progress=get_overall_progress()
+    exam_countdowns={}
+    for subject in subjects:
+        exam_date=subject[2]
+        if exam_date:
+            exam_day=datetime.strptime(exam_date,"%Y-%m-%d").date()
+            days_remain=(exam_day-date.today()).days
+            if days_remain>0:
+                exam_countdowns[subject[0]]=f"Exam in {days_remain} days"
+            elif days_remain==0:
+                exam_countdowns[subject[0]]="Exam is today ✌️"
+            else:
+                exam_countdowns[subject[0]]=f"Exam was {-days_remain} days ago"
+        else:
+            exam_countdowns[subject[0]]="No exam date set"
 
-    return render_template("index.html",subjects=subjects,chapters=chapters,progress=progress,overall_progress=overall_progress)
+    return render_template("index.html",subjects=subjects,chapters=chapters,progress=progress,overall_progress=overall_progress,exam_countdowns=exam_countdowns)
 
 @app.route("/add_chapter",methods=["POST"])
 def chapter():
@@ -83,6 +98,16 @@ def update_exam_date_r():
     subject_id=data.get("subject_id")
     exam_date=data.get("exam_date")
     update_exam_date(subject_id,exam_date)
+    return jsonify({"success":True})
+
+@app.route("/update_confidence",methods=["POST"])
+def update_confidence_r():
+    data=request.get_json()
+    chapter_id=data.get("chapter_id")
+    confidence=data.get("confidence")
+    if not isinstance(confidence,int)or confidence not in range(1,6):
+        return jsonify({"success":False}),400
+    update_confidence(chapter_id,confidence)
     return jsonify({"success":True})
 
 if __name__=="__main__":

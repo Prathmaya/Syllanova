@@ -50,6 +50,11 @@
                 <button type="submit">Save date</button>
                 <span class="save-message"></span>
             </form>
+            <p 
+                class="exam-countdown"
+                id="exam_countdown-{{ subject[0] }}"
+                data-exam-date="{{ subject[2] or '' }}">
+            </p>
             {% for item in progress %}
                 {% if item[0]==subject[0] %}
                     {% set total=item[2] %}
@@ -86,6 +91,15 @@
                                 <option value="In Progress" {% if chapter[4]=="In Progress" %}selected{% endif %}>In Progress</option>
                                 <option value="Completed" {% if chapter[4]=="Completed" %}selected{% endif %}>Completed</option>
                                 <option value="Procrastinating" {% if chapter[4]=="Procrastinating" %}selected{% endif %}>Procrastinating</option>
+                            </select>
+                            <label>Confidence:</label>
+                            <select class="confidence-select" data-chapter-id="{{ chapter[0] }}">
+                                {% for rating in range(1,6) %}
+                                    <option value="{{ rating }}"
+                                    {% if chapter[5]== rating %}selected{% endif %}>
+                                        {{ rating }}/5
+                                    </option>
+                                {% endfor %}
                             </select>
                             <form action="/edit_chapter" method="POST">
                                 <input type="hidden" name="chapter_id" value="{{ chapter[0] }}">
@@ -148,11 +162,61 @@
                     });
                     const data=await response.json();
                     message.textContent=data.success ? "Saved":"Something Went Wrong";
+                    if(data.success){
+                        const countdown=form.nextElementSibling;
+                        countdown.dataset.examDate=examDate;
+                        updateCountdowns();
+                    }
                     setTimeout(()=>{
                         message.textContent="";
                     },2000);
                 });
             });
+            document.querySelectorAll(".confidence-select").forEach(select=>{
+                select.addEventListener("change",async function(){
+                    const chapterId=this.dataset.chapterId;
+                    const confidence=parseInt(this.value);
+                    const response=await fetch("/update_confidence",{
+                        method:"POST",
+                        headers:{
+                            "Content-Type":"application/json"
+                        },
+                        body:JSON.stringify({
+                            chapter_id:chapterId,
+                            confidence:confidence
+                        })
+                    });
+                    const data=await response.json();
+                    if(data.success){
+                        console.log("Confidence saved!");
+                    }else{
+                        alert("Couldn't save confidence rating");
+                    }
+                });
+            });
+            function updateCountdowns(){
+                 document.querySelectorAll(".exam-countdown").forEach(element=>{
+                    const examDate=element.dataset.examDate;
+                    if(!examDate){
+                        element.textContent="No exam date set";
+                        return;
+                    }
+                    const today=new Date();
+                    today.setHours(0,0,0,0);
+                    const examDay=new Date(examDate+"T00:00:00");
+                    const difference=examDay-today;
+                    const daysRemaining=Math.round(difference/(1000*60*60*24));
+                    if(daysRemaining>0){
+                        element.textContent=`Exam in ${daysRemaining} days`;
+                    }else if(daysRemaining===0){
+                        element.textContent="Exam is today";
+                    }else{
+                        element.textContent=`Exam was ${Math.abs(daysRemaining)} days ago`;
+                    }
+                 });
+            }
+            updateCountdowns();
+            setInterval(updateCountdowns,60000);
         </script>
     </body>
 </html>

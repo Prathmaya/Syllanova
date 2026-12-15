@@ -97,6 +97,15 @@ def update_status(chapter_id, status):
     connection.commit()
     connection.close()
 
+def update_confidence(chapter_id,confidence):
+    connection=sqlite3.connect(DATABASE_PATH)
+    connection.execute(
+        "UPDATE chapters SET confidence=? WHERE id=?",
+        (confidence,chapter_id)
+    )
+    connection.commit()
+    connection.close()
+
 def edit_chapter(chapter_id,new_name):
     connection=sqlite3.connect(DATABASE_PATH)
     connection.execute(
@@ -140,7 +149,7 @@ def delete_subject(subject_id):
 def get_chapters():
     connection=sqlite3.connect(DATABASE_PATH)
     chapters=connection.execute("""
-        SELECT chapters.id, chapters.name, chapters.subject_id, subjects.name, chapters.status
+        SELECT chapters.id, chapters.name, chapters.subject_id, subjects.name, chapters.status,chapters.confidence
         FROM chapters
         JOIN subjects ON chapters.subject_id=subjects.id
     """).fetchall()
