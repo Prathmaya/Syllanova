@@ -61,15 +61,18 @@ You can now add subjects and chapters and see them under the corresponding subje
 - Added progress drop down menu where you can choose between Completed, In Progress, Not Started or Procrastinating
 - You can now edit the subject and chapter names
 - You can now delete the subjects and chapters
+- added subject wise progress bar and percentage
+- made it update instantly without refreshing
 
 ### What i learnt:
 - How to tweak names and ids in a database
 - learnt how to use things like "UPDATE .. WHERE id=?"
 - how fetch() and javascript work in HTML to save status without reloading the page
+- how to use SQL queries like COUNT(), SUM() and JOIN to calculate progress
 
 ### Challenges faced:
 Nothing major but, deleting a subject only removed the subject but the chapters remained in the database but it was an easy fix
 
 ### Progress:
 
-You can now choose your progress through a chapter and edit and delete chapters and subjects.
+You can now choose your progress through a chapter and edit and delete chapters and subjects. You can see your individual subject progress and overall progress 
