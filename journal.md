@@ -76,3 +76,20 @@ Nothing major but, deleting a subject only removed the subject but the chapters 
 ### Progress:
 
 You can now choose your progress through a chapter and edit and delete chapters and subjects. You can see your individual subject progress and overall progress 
+
+### Day-4:
+
+### What i did:
+- Added the ability to set exam date for each subject
+- Added a confidence rating for individual chapters from 1-5
+- Added countdown till set exam date
+
+### What i learnt:
+- How to work with dates and time using datetime
+- How to validate data received by Flask routes before updating the database
+
+### Challanges:
+Had a few issues with connecting the exam date to the exam countdown but nothing System 32 destroying
+
+### Progress:
+You can now set exam dates for individual subjects and track how much time is left until each exam. You can also rate your confidence in every chapter giving you a idea on where to work on while preparing 
