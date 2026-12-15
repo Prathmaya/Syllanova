@@ -88,7 +88,7 @@ You can now choose your progress through a chapter and edit and delete chapters 
 - How to work with dates and time using datetime
 - How to validate data received by Flask routes before updating the database
 
-### Challanges:
+### Challenges faced:
 Had a few issues with connecting the exam date to the exam countdown but nothing System 32 destroying
 
 ### Progress:
