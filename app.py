@@ -1,5 +1,5 @@
-from flask import Flask, render_template, request, redirect
-from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject, delete_chapter,delete_subject,get_progress, get_overall_progress
+from flask import Flask, render_template, request, redirect,jsonify
+from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject, delete_chapter,delete_subject,get_progress, get_overall_progress,update_exam_date,get_exam_dates
 
 app=Flask(__name__)
 create_database()
@@ -77,6 +77,13 @@ def delete_subject_r():
     delete_subject(subject_id)
     return redirect("/")
 
+@app.route("/update_exam_date",methods=["POST"])
+def update_exam_date_r():
+    data=request.get_json()
+    subject_id=data.get("subject_id")
+    exam_date=data.get("exam_date")
+    update_exam_date(subject_id,exam_date)
+    return jsonify({"success":True})
+
 if __name__=="__main__":
     app.run(debug=True)
-

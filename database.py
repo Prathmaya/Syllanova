@@ -22,6 +22,26 @@ def create_database():
             FOREIGN KEY (subject_id) REFERENCES subjects(id)
         )
     """)
+    subject_columns=connection.execute(
+        "PRAGMA table_info(subjects)"
+    ).fetchall()
+    subject_column_names=[column[1]for column in subject_columns]
+
+    if "exam_date" not in subject_column_names:
+        connection.execute(
+            "ALTER TABLE subjects ADD COLUMN exam_date TEXT"
+        )
+
+    chapter_columns=connection.execute(
+        "PRAGMA table_info(chapters)"
+    ).fetchall()
+
+    chapter_columns_names=[column[1] for column in chapter_columns]
+
+    if "confidence" not in chapter_columns_names:
+        connection.execute(
+            "ALTER TABLE chapters ADD COLUMN confidence INTEGER NOT NULL DEFAULT 3"
+        )
 
     columns=connection.execute(
         "PRAGMA table_info(chapters)"
@@ -53,7 +73,7 @@ def get_subjects():
     connection=sqlite3.connect(DATABASE_PATH)
 
     subjects=connection.execute(
-        "SELECT* FROM subjects"
+        "SELECT id, name,exam_date FROM subjects"
     ).fetchall()
     connection.close()
     return subjects
@@ -159,3 +179,21 @@ def get_overall_progress():
         "completed":completed,
         "percentage":percentage
     }
+
+def update_exam_date(subject_id, exam_date):
+    connection = sqlite3.connect(DATABASE_PATH)
+    connection.execute(
+        "UPDATE subjects SET exam_date=? WHERE id=?",
+        (exam_date, subject_id)
+    )
+    connection.commit()
+    connection.close()
+
+def get_exam_dates():
+    connection=sqlite3.connect(DATABASE_PATH)
+    exam_dates=connection.execute(
+        "SELECT id,name,exam_date FROM subjects"
+    ).fetchall()
+    connection.close()
+    return exam_dates
+

@@ -38,6 +38,18 @@
         <hr>
         {% for subject in subjects %}
             <h3>{{ subject[1] }}</h3>
+            <form class="exam-date-form">
+                <input type="hidden"value="{{ subject[0] }}">
+                <label>Exam date:</label>
+                <input
+                    type="date"
+                    class="exam-date-input"
+                    value="{{ subject[2]or '' }}"
+                    required
+                >
+                <button type="submit">Save date</button>
+                <span class="save-message"></span>
+            </form>
             {% for item in progress %}
                 {% if item[0]==subject[0] %}
                     {% set total=item[2] %}
@@ -115,6 +127,30 @@
                         `${data.overall.percentage}% completed(${data.overall.completed}/${data.overall.total} chapters)`;
                     document.getElementById("overall-bar").value=
                         data.overall.percentage
+                });
+            });
+
+            document.querySelectorAll(".exam-date-form").forEach(form=>{
+                form.addEventListener("submit",async function(event){
+                    event.preventDefault();
+                    const subjectId=this.querySelector("input[type='hidden']").value;
+                    const examDate=this.querySelector(".exam-date-input").value;
+                    const message=this.querySelector(".save-message");
+                    const response=await fetch("/update_exam_date",{
+                        method:"POST",
+                        headers:{
+                            "Content-Type":"application/json"
+                        },
+                        body:JSON.stringify({
+                            subject_id:subjectId,
+                            exam_date:examDate
+                        })
+                    });
+                    const data=await response.json();
+                    message.textContent=data.success ? "Saved":"Something Went Wrong";
+                    setTimeout(()=>{
+                        message.textContent="";
+                    },2000);
                 });
             });
         </script>
