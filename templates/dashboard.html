@@ -2,12 +2,14 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width,inital scale=1">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Syllanova Dashboard</title>
     </head>
     <body>
         <h1>Syllanova Dashboard</h1>
-        <a href="/">Back to syllabus</a>
+        <a href="/">
+            <button type="button">Go back to syllabus</button>
+        </a>
         <hr>
         <h2>Overall Progress</h2>
         <p>
@@ -31,8 +33,8 @@
         <h2>Upcoming Exams</h2>
         {% for exam in exam_dates %}
             {% if exam[2] %}
-                <p>{{ exam[1] }} -> {{ exam[2] }}</p>
-                | {{ exam_countdowns[exam[0]] }}
+                <p>{{ exam[1] }} -> {{ exam[2] }}
+                | {{ exam_countdowns[exam[0]] }}</p>
             {% endif %}
         {% else %}    
             <p>No exams scheduled</p>
@@ -40,11 +42,23 @@
         <hr>
         <h2>Needs Attention</h2>
         {% for chapter in needs_attention %}
-            <p>
-                {{ chapter[1] }}-{{ chapter[2] }}
-                (Confidence: {{ chapter[4] }}/5)
-                | Status: {{ chapter[3] }}
-            </p>
+            {% if chapter[4]==1 %}
+                {% set priority="High" %}
+            {% elif chapter[3]=="Not Started" %}
+                {% set priority="High" %}
+            {% elif chapter[3]=="In Progress" %}
+                {% set priority="Medium" %}
+            {% else %}
+                {% set priority="Review" %}
+            {% endif %}
+            <div>
+                <h3>{{ chapter[1] }}</h3>
+                <p>Subject: {{ chapter[2] }}</p>
+                <p>Confidence: {{ chapter[4] }}/5</p>
+                <p>Status: {{ chapter[3] }}</p>
+                <p>Priority: {{ priority }}</p>
+            </div>
+            <hr>
         {% else %}
             <p>Nothing needs attention right now, great work!</p>
         {% endfor %}
