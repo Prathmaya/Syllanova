@@ -201,8 +201,29 @@ def update_exam_date(subject_id, exam_date):
 def get_exam_dates():
     connection=sqlite3.connect(DATABASE_PATH)
     exam_dates=connection.execute(
-        "SELECT id,name,exam_date FROM subjects"
+        "SELECT id,name,exam_date FROM subjects WHERE exam_date IS NOT NULL AND exam_date!='' ORDER BY exam_date ASC"""
     ).fetchall()
     connection.close()
     return exam_dates
 
+def get_needs_attention():
+    connection=sqlite3.connect(DATABASE_PATH)
+    chapters=connection.execute("""
+        SELECT
+            chapters.id,
+            chapters.name,
+            subjects.name,
+            chapters.status,
+            chapters.confidence
+        FROM chapters
+        JOIN subjects ON chapters.subject_id=subjects.id
+        WHERE chapters.confidence<=2
+        ORDER BY
+            CASE
+                WHEN chapters.confidence=1 THEN 1
+                WHEN chapters.status='Not Started' THEN 2
+                ELSE 3
+            END
+    """).fetchall()
+    connection.close()
+    return chapters

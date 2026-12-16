@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect,jsonify
-from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject, delete_chapter,delete_subject,get_progress, get_overall_progress,update_exam_date,update_confidence
+from database import create_database,add_subject,get_subjects,add_chapter, get_chapters, update_status,edit_chapter,edit_subject, delete_chapter,delete_subject,get_progress, get_overall_progress,update_exam_date,update_confidence,get_needs_attention,get_exam_dates
 from datetime import date,datetime
 
 app=Flask(__name__)
@@ -109,6 +109,25 @@ def update_confidence_r():
         return jsonify({"success":False}),400
     update_confidence(chapter_id,confidence)
     return jsonify({"success":True})
+
+@app.route("/dashboard")
+def dashboard():
+    overall_progress=get_overall_progress()
+    subject_progress=get_progress()
+    exam_dates=get_exam_dates()
+    needs_attention=get_needs_attention()
+    exam_countdowns={}
+    for exam in exam_dates:
+        exam_day=datetime.strptime(exam[2],"%Y-%m-%d").date()
+        days_remain=(exam_day-date.today()).days
+        if days_remain>0:
+            exam_countdowns[exam[0]]=f"{days_remain} days remaining"
+        elif days_remain==0:
+            exam_countdowns[exam[0]]="Exam is today"
+        else:
+            exam_countdowns[exam[0]]=f"Exam has passed"
+
+    return render_template("dashboard.html",overall_progress=overall_progress,subject_progress=subject_progress,exam_dates=exam_dates,needs_attention=needs_attention,exam_countdowns=exam_countdowns)
 
 if __name__=="__main__":
     app.run(debug=True)

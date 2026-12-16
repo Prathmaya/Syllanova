@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,inital scale=1">
+        <title>Syllanova Dashboard</title>
+    </head>
+    <body>
+        <h1>Syllanova Dashboard</h1>
+        <a href="/">Back to syllabus</a>
+        <hr>
+        <h2>Overall Progress</h2>
+        <p>
+            {{ overall_progress.percentage }}% completed
+            ({{ overall_progress.completed }}/{{ overall_progress.total }}chapters)
+        </p>
+        <progress value="{{ overall_progress.percentage }}" max="100"></progress>
+        <hr>
+        <h2>Subject Overview</h2>
+        {% for subject in subject_progress %}
+            {% set total=subject[2] %}
+            {% set completed=subject[3] or 0 %}
+            {% set percentage=(completed/total*100)|round|int if total>0 else 0 %}
+            <h3>{{ subject[1] }}</h3>
+            <p>{{ percentage }}% completed ({{ completed }}/{{ total }} chapters)</p>
+            <progress value="{{ percentage }}" max="100"></progress>
+        {% else %}
+            <p>No subjects added</p>
+        {% endfor %}
+        <hr>
+        <h2>Upcoming Exams</h2>
+        {% for exam in exam_dates %}
+            {% if exam[2] %}
+                <p>{{ exam[1] }} -> {{ exam[2] }}</p>
+                | {{ exam_countdowns[exam[0]] }}
+            {% endif %}
+        {% else %}    
+            <p>No exams scheduled</p>
+        {% endfor %}
+        <hr>
+        <h2>Needs Attention</h2>
+        {% for chapter in needs_attention %}
+            <p>
+                {{ chapter[1] }}-{{ chapter[2] }}
+                (Confidence: {{ chapter[4] }}/5)
+                | Status: {{ chapter[3] }}
+            </p>
+        {% else %}
+            <p>Nothing needs attention right now, great work!</p>
+        {% endfor %}
+    </body>
+</html>
