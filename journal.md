@@ -93,3 +93,20 @@ Had a few issues with connecting the exam date to the exam countdown but nothing
 
 ### Progress:
 You can now set exam dates for individual subjects and track how much time is left until each exam. You can also rate your confidence in every chapter giving you a idea on where to work on while preparing 
+
+### Day-5:
+
+### What i did:
+- Created a dashboard page
+- Added overall progress, subject wise progress, upcoming exam sorted by date, exam countdowns and an attention section with priority labels to the dashboard
+- simple navigation buttons
+
+### What i learnt:
+- How to sort database results using SQL's ORDER BY
+- How to combine multiple database queries to populate a dashboard
+
+### Challenges faced:
+Had to figure out how to organize the different database results and pass them to the dashboard and getting the priority label logic right
+
+### Progress:
+The dashboard is now functional. Students can view their overall progress, individual subject progress, upcoming exams and chapters that need attention all in one place
