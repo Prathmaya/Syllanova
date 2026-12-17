@@ -49,7 +49,7 @@ Basic skeleton is done, actual functionality is next
 - Multiple failed attempts at joining the subjects with chapters
 - Jinja2 template errors
 - several syntax errors due to typos
-- Errors like "Got a 'no such column: name'" which i fixed by using PRAGMA and ALTER TABLE fixes
+- Errors like "Got a 'no such column: name'", which I couldn't fix on my own. I used AI to help with the PRAGMA/ALTER TABLE migration logic in database.py and to debug the error
 
 ### Progress:
 
@@ -71,7 +71,7 @@ You can now add subjects and chapters and see them under the corresponding subje
 - how to use SQL queries like COUNT(), SUM() and JOIN to calculate progress
 
 ### Challenges faced:
-Nothing major but, deleting a subject only removed the subject but the chapters remained in the database but it was an easy fix
+Deleting a subject only removed the subject but the chapters remained in the database but it was an easy fix and I used AI to help me with the update_status route in app.py so progress updates without reloading the page
 
 ### Progress:
 
@@ -112,24 +112,7 @@ Had to figure out how to organize the different database results and pass them t
 The dashboard is now functional. Students can view their overall progress, individual subject progress, upcoming exams and chapters that need attention all in one place
 
 #### Syllabus page
-![Syllabus page](screenshots/syllanova 15-12.png)
-
-### Day-5:
-
-### What i did:
-- Created a dashboard page
-- Added overall progress, subject wise progress, upcoming exam sorted by date, exam countdowns and an attention section with priority labels to the dashboard
-- simple navigation buttons
-
-### What i learnt:
-- How to sort database results using SQL's ORDER BY
-- How to combine multiple database queries to populate a dashboard
-
-### Challenges faced:
-Had to figure out how to organize the different database results and pass them to the dashboard and getting the priority label logic right
-
-### Progress:
-The dashboard is now functional. Students can view their overall progress, individual subject progress, upcoming exams and chapters that need attention all in one place
+![Syllabus page](screenshots/syllabus_15_12.png)
 
 ### Day-6:
 
@@ -152,7 +135,7 @@ Some incorrect CSS properties made the elements like progress bars disappear and
 The UI is now complete with a much better interface
 
 #### Main Syllabus Page
-![Syllanova Main Page](screenshots/syllanova 17-12 mainpage.png)
+![Syllanova Main Page](screenshots/mainpage_17_12.png)
 
 #### Dashboard
-![Syllanova Dashboard](screenshots/syllanova 17-12 dashboard.png)
+![Syllanova Dashboard](screenshots/dashboard_17_12.png)

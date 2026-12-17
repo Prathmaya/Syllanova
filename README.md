@@ -6,12 +6,17 @@ Syllanova lets you add subjects and chapters and track your progress through the
 idk, hopefully
 
 ### How does it work?
-Well, you enter the subject let's say Physics in the subjects entry, then you enter your chapter which is let's say, Rotational Mechanics. 
-The chapter will appear beneath its respective subject. You can then use the dropdowns to mark your progress like:
+Well, you enter the subject let's say Physics in the subjects entry, then you enter your chapter which is let's say, Rotational Mechanics. The chapter will appear beneath its respective subject. You can then use the dropdowns to mark your progress like:
 - completed
 - in progress
 - procrastinating
 - not started
+
+You can also:
+- edit or delete subjects and chapters
+- set an exam date for each subject and see a countdown
+- rate your confidence in each chapter from 1-5
+- check the dashboard for overall progress, upcoming exams and chapters that need attention
 
 ### Languages used:
 - Python (Flask)
@@ -31,6 +36,14 @@ The chapter will appear beneath its respective subject. You can then use the dro
 - Then open http://127.0.0.1:5000
 
 ### AI disclosure:
-I used AI to figure out data migration and fix some major bugs including one "Got a 'no such column: name'" issue which persisted even after several attempts of my own🥀✌️
+AI helped me with:
+- the PRAGMA/ALTER TABLE migration logic in database.py
+- debugging the "Got a 'no such column: name'" error, which persisted even after several attempts of my own🥀✌️
+- the update_status route in app.py\
 
-### WIP!
+## Screenshots
+#### Main Syllabus Page
+![Syllanova Main Page](screenshots/mainpage_17_12.png)
+
+#### Dashboard
+![Syllanova Dashboard](screenshots/dashboard_17_12.png)
