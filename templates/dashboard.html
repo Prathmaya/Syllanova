@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Syllanova Dashboard</title>
+        <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
     </head>
     <body>
         <h1>Syllanova Dashboard</h1>
@@ -11,21 +12,25 @@
             <button type="button">Go back to syllabus</button>
         </a>
         <hr>
-        <h2>Overall Progress</h2>
-        <p>
-            {{ overall_progress.percentage }}% completed
-            ({{ overall_progress.completed }}/{{ overall_progress.total }}chapters)
-        </p>
-        <progress value="{{ overall_progress.percentage }}" max="100"></progress>
+        <section class="overall-progress">
+            <h2>Overall Progress</h2>
+            <p>
+                {{ overall_progress.percentage }}% completed
+                ({{ overall_progress.completed }}/{{ overall_progress.total }} chapters)
+            </p>
+            <progress value="{{ overall_progress.percentage }}" max="100"></progress>
+        </section>
         <hr>
         <h2>Subject Overview</h2>
         {% for subject in subject_progress %}
             {% set total=subject[2] %}
             {% set completed=subject[3] or 0 %}
             {% set percentage=(completed/total*100)|round|int if total>0 else 0 %}
-            <h3>{{ subject[1] }}</h3>
-            <p>{{ percentage }}% completed ({{ completed }}/{{ total }} chapters)</p>
-            <progress value="{{ percentage }}" max="100"></progress>
+            <div class="dashboard-subject">
+                <h3>{{ subject[1] }}</h3>
+                <p>{{ percentage }}% completed ({{ completed }}/{{ total }} chapters)</p>
+                <progress value="{{ percentage }}" max="100"></progress>
+            </div>
         {% else %}
             <p>No subjects added</p>
         {% endfor %}
@@ -33,8 +38,10 @@
         <h2>Upcoming Exams</h2>
         {% for exam in exam_dates %}
             {% if exam[2] %}
-                <p>{{ exam[1] }} -> {{ exam[2] }}
-                | {{ exam_countdowns[exam[0]] }}</p>
+                <div class="exam-card">
+                    <p>{{ exam[1] }} -> {{ exam[2] }}
+                    | {{ exam_countdowns[exam[0]] }}</p>
+                </div>
             {% endif %}
         {% else %}    
             <p>No exams scheduled</p>
@@ -51,7 +58,7 @@
             {% else %}
                 {% set priority="Review" %}
             {% endif %}
-            <div>
+            <div class="attention-card">
                 <h3>{{ chapter[1] }}</h3>
                 <p>Subject: {{ chapter[2] }}</p>
                 <p>Confidence: {{ chapter[4] }}/5</p>

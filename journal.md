@@ -93,3 +93,49 @@ Had a few issues with connecting the exam date to the exam countdown but nothing
 
 ### Progress:
 You can now set exam dates for individual subjects and track how much time is left until each exam. You can also rate your confidence in every chapter giving you a idea on where to work on while preparing 
+
+#### Syllabus page
+![Syllabus page](screenshots/syllanova 15-12.png)
+
+### Day-5:
+
+### What i did:
+- Created a dashboard page
+- Added overall progress, subject wise progress, upcoming exam sorted by date, exam countdowns and an attention section with priority labels to the dashboard
+- simple navigation buttons
+
+### What i learnt:
+- How to sort database results using SQL's ORDER BY
+- How to combine multiple database queries to populate a dashboard
+
+### Challenges faced:
+Had to figure out how to organize the different database results and pass them to the dashboard and getting the priority label logic right
+
+### Progress:
+The dashboard is now functional. Students can view their overall progress, individual subject progress, upcoming exams and chapters that need attention all in one place
+
+### Day-6:
+
+### What i did:
+- Updated the UI for everything with a consistent style
+- Made it so that the edit form only appears when needed
+- Made the UI responsive so it works on tablets and phones as well
+
+### What i learnt:
+- Using CSS Flexbox to arrange elements
+- How to use media queries
+- How to use one CSS file for multiple pages
+- Using HTML classes to make styling easier
+- How CSS specificity affects styling
+
+### Challenges faced:
+Some incorrect CSS properties made the elements like progress bars disappear and had to fix selector typos and adjust spacing to make the interface consistent
+
+### Progress:
+The UI is now complete with a much better interface
+
+#### Main Syllabus Page
+![Syllanova Main Page](screenshots/syllanova 17-12 mainpage.png)
+
+#### Dashboard
+![Syllanova Dashboard](screenshots/syllanova 17-12 dashboard.png)
