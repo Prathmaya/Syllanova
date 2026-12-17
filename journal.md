@@ -49,7 +49,7 @@ Basic skeleton is done, actual functionality is next
 - Multiple failed attempts at joining the subjects with chapters
 - Jinja2 template errors
 - several syntax errors due to typos
-- Errors like "Got a 'no such column: name'" which i fixed by using PRAGMA and ALTER TABLE fixes
+- Errors like "Got a 'no such column: name'", which I couldn't fix on my own. I used AI to help with the PRAGMA/ALTER TABLE migration logic in database.py and to debug the error
 
 ### Progress:
 
@@ -71,7 +71,7 @@ You can now add subjects and chapters and see them under the corresponding subje
 - how to use SQL queries like COUNT(), SUM() and JOIN to calculate progress
 
 ### Challenges faced:
-Nothing major but, deleting a subject only removed the subject but the chapters remained in the database but it was an easy fix
+Deleting a subject only removed the subject but the chapters remained in the database but it was an easy fix and I used AI to help me with the update_status route in app.py so progress updates without reloading the page
 
 ### Progress:
 
