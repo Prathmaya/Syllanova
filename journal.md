@@ -112,7 +112,7 @@ Had to figure out how to organize the different database results and pass them t
 The dashboard is now functional. Students can view their overall progress, individual subject progress, upcoming exams and chapters that need attention all in one place
 
 #### Syllabus page
-![Syllabus page](screenshots/syllanova 15-12.png)
+![Syllabus page](screenshots/syllabus_15_12.png)
 
 ### Day-5:
 
@@ -152,7 +152,7 @@ Some incorrect CSS properties made the elements like progress bars disappear and
 The UI is now complete with a much better interface
 
 #### Main Syllabus Page
-![Syllanova Main Page](screenshots/syllanova 17-12 mainpage.png)
+![Syllanova Main Page](screenshots/mainpage_17_12.png)
 
 #### Dashboard
-![Syllanova Dashboard](screenshots/syllanova 17-12 dashboard.png)
+![Syllanova Dashboard](screenshots/dashboard_17_12.png)
