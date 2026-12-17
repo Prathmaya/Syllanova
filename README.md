@@ -1,4 +1,9 @@
 # Syllanova
+
+### Demo:
+https://syllanova.onrender.com/
+It might take a while to load the hosting service may take a little while to wake up after inactivity
+
 ### What is Syllanova??
 Syllanova lets you add subjects and chapters and track your progress through them!
 
@@ -28,10 +33,17 @@ You can also:
 ### Tools:
 - VSCODE
 - Keyboard, mouse and my hands
-- Brain
+
+### Features
+- Subject and chapter management
+- Chapter progress tracking
+- Subject-wise and overall progress percentages
+- Exam date tracking with countdowns
+- Chapter confidence rating
+- Dashboard with upcoming exams and chapters needing attention
 
 ### How to run??
-- run 'pip install flask' in cmd (without the quotes)
+- run 'pip install -r requirements.txt' in cmd (without the quotes)
 - run 'python app.py'
 - Then open http://127.0.0.1:5000
 
@@ -39,7 +51,7 @@ You can also:
 AI helped me with:
 - the PRAGMA/ALTER TABLE migration logic in database.py
 - debugging the "Got a 'no such column: name'" error, which persisted even after several attempts of my own🥀✌️
-- the update_status route in app.py\
+- the update_status route in app.py
 
 ## Screenshots
 #### Main Syllabus Page
