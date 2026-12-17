@@ -114,23 +114,6 @@ The dashboard is now functional. Students can view their overall progress, indiv
 #### Syllabus page
 ![Syllabus page](screenshots/syllabus_15_12.png)
 
-### Day-5:
-
-### What i did:
-- Created a dashboard page
-- Added overall progress, subject wise progress, upcoming exam sorted by date, exam countdowns and an attention section with priority labels to the dashboard
-- simple navigation buttons
-
-### What i learnt:
-- How to sort database results using SQL's ORDER BY
-- How to combine multiple database queries to populate a dashboard
-
-### Challenges faced:
-Had to figure out how to organize the different database results and pass them to the dashboard and getting the priority label logic right
-
-### Progress:
-The dashboard is now functional. Students can view their overall progress, individual subject progress, upcoming exams and chapters that need attention all in one place
-
 ### Day-6:
 
 ### What i did:
