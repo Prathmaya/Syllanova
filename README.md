@@ -1,8 +1,7 @@
 # Syllanova
 
 ### Demo:
-https://syllanova.onrender.com/
-It might take a while to load the hosting service may take a little while to wake up after inactivity
+https://syllanova.onrender.com/  It might take a while to load the hosting service may take a little while to wake up after inactivity
 
 ### What is Syllanova??
 Syllanova lets you add subjects and chapters and track your progress through them!
